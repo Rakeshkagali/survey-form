@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Survey Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url("https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1350&q=80");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+    }
+
+    #survey-form {
+      background: rgba(255, 255, 255, 0.95);
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffffff; /* Dark for title */
+      margin: 10px 0;
+    }
+
+    /* First description paragraph (white for visibility) */
+    #description {
+      text-align: center;
+      color: #fff;
+      margin: 10px 0 20px 0;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+      color: #222;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    /* Radio + Checkbox groups */
+    .radio-group, .checkbox-group {
+      margin-bottom: 15px;
+    }
+
+    /* Make their <p> black */
+    .radio-group p, .checkbox-group p {
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .radio-group label, .checkbox-group label {
+      display: flex;
+      align-items: center;   /* ensures perfect vertical alignment */
+      margin-bottom: 8px;
+      font-weight: normal;
+    }
+
+    .radio-group input, .checkbox-group input {
+      margin-right: 8px;
+      width: 16px;
+      height: 16px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">Survey Form</h1>
+  <p id="description">Please fill out this form to help us improve our services.</p>
+
+  <form id="survey-form">
+    <!-- Name Field -->
+    <label id="name-label" for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+    <!-- Email Field -->
+    <label id="email-label" for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+
+    <!-- Number Field -->
+    <label id="number-label" for="number">Age:</label>
+    <input type="number" id="number" name="age" min="10" max="100" placeholder="Enter your age" required>
+
+    <!-- Dropdown -->
+    <label for="dropdown">Which option best describes you?</label>
+    <select id="dropdown" name="role" required>
+      <option value="">Select an option</option>
+      <option value="student">Student</option>
+      <option value="professional">Professional</option>
+      <option value="other">Other</option>
+    </select>
+
+    <!-- Radio Buttons -->
+    <div class="radio-group">
+      <p>Would you recommend us to a friend?</p>
+      <label><input type="radio" name="recommend" value="yes" required> Yes</label>
+      <label><input type="radio" name="recommend" value="no"> No</label>
+    </div>
+
+    <!-- Checkboxes -->
+    <div class="checkbox-group">
+      <p>What would you like to see improved? (Select all that apply)</p>
+      <label><input type="checkbox" name="improvements" value="design"> Design</label>
+      <label><input type="checkbox" name="improvements" value="usability"> Usability</label>
+      <label><input type="checkbox" name="improvements" value="features"> Features</label>
+    </div>
+
+    <!-- Textarea -->
+    <label for="comments">Additional Comments:</label>
+    <textarea id="comments" name="comments" placeholder="Enter your feedback here..."></textarea>
+
+    <!-- Submit Button -->
+    <button type="submit" id="submit">Submit</button>
+  </form>
+</body>
+</html>
